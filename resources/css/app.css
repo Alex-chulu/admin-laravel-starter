@@ -23,27 +23,53 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    /* Smart Technologies brand palette */
+    --color-brand-red: #BF121D;
+    --color-brand-red-foreground: #FFFFFF;
+    --color-brand-teal: #238DA4;
+    --color-brand-teal-foreground: #FFFFFF;
+    --color-brand-black: #111111;
+    --color-brand-white: #FFFFFF;
+
+    /*
+     * Flux accent roles:
+     * - accent: primary actions (brand teal)
+     * - accent-content: links and active navigation (brand teal)
+     * - destructive actions: explicitly use red
+     */
+    --color-accent: var(--color-brand-teal);
+    --color-accent-content: var(--color-brand-teal);
+    --color-accent-foreground: var(--color-brand-black);
 }
 
+/*
+ * Flux ships a dark-mode accent override (white). Restate the brand roles so
+ * primary actions, links and active navigation keep the Smart Technologies
+ * palette in both themes.
+ */
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: var(--color-brand-teal);
+        --color-accent-content: var(--color-brand-teal);
+        --color-accent-foreground: var(--color-brand-black);
     }
 }
 
 @layer base {
-
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--color-zinc-200, currentColor);
+    }
+
+    body {
+        @apply font-sans;
+    }
+
+    ::selection {
+        background-color: color-mix(in oklab, var(--color-brand-teal) 25%, transparent);
     }
 }
 
@@ -52,15 +78,11 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],
 textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
-    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+    @apply outline-hidden ring-2 ring-brand-teal ring-offset-2 ring-offset-white dark:ring-offset-[#151515];
 }
-
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */

@@ -1,17 +1,34 @@
 @props([
     'sidebar' => false,
+    'name' => null,
 ])
 
-@if($sidebar)
-    <flux:sidebar.brand :name="config('app.name', 'Laravel')" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
+@php
+    $brandName = $name ?? config('branding.name');
+    $logo = config('branding.logo');
+    $logoDark = config('branding.logo_dark');
+@endphp
+
+@if ($sidebar)
+    <flux:sidebar.brand :name="$brandName" {{ $attributes }}>
+        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center overflow-hidden rounded-lg">
+            @if ($logo)
+                <img src="{{ $logo }}" alt="" class="size-8 dark:hidden" />
+                <img src="{{ $logoDark ?? $logo }}" alt="" class="hidden size-8 dark:block" />
+            @else
+                <x-app-logo-icon class="size-8" />
+            @endif
         </x-slot>
     </flux:sidebar.brand>
 @else
-    <flux:brand :name="config('app.name', 'Laravel')" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
+    <flux:brand :name="$brandName" {{ $attributes }}>
+        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center overflow-hidden rounded-lg">
+            @if ($logo)
+                <img src="{{ $logo }}" alt="" class="size-8 dark:hidden" />
+                <img src="{{ $logoDark ?? $logo }}" alt="" class="hidden size-8 dark:block" />
+            @else
+                <x-app-logo-icon class="size-8" />
+            @endif
         </x-slot>
     </flux:brand>
 @endif
